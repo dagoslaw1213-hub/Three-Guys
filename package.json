@@ -1,0 +1,12 @@
+{
+  "name": "three-guys-kasa",
+  "version": "0.1.0",
+  "description": "Desktop cashier interface for Three Guys burger joint",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^26.2.0"
+  }
+}

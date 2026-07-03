@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three Guys Kasa</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="header">
+      <div>
+        <h1>Three Guys Kasa</h1>
+        <p>Fast cashier ordering for the burger joint menu.</p>
+      </div>
+      <div class="help-card">
+        <p>Tip: click a product to add it. Adjust quantities or clear order before checkout.</p>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="section">
+        <h2>Menu</h2>
+        <div id="categories" class="category-card"></div>
+      </div>
+    </section>
+
+    <aside class="panel order-summary">
+      <div>
+        <h2>Order Summary</h2>
+        <p class="note">Built for speed. Tap items to increment quantity.</p>
+      </div>
+      <div id="orderList" class="order-list"></div>
+      <div class="line-item">
+        <span>Total items</span>
+        <span id="totalItems">0</span>
+      </div>
+      <div class="subtotal">
+        <span>Subtotal</span>
+        <span id="subtotal">$0.00</span>
+      </div>
+      <button class="checkout order-button" id="checkoutBtn">Checkout</button>
+      <button class="clear order-button clear" id="clearBtn">Clear Order</button>
+      <div class="help-card">
+        <p><strong>Free sauces and toppings available on request.</strong></p>
+        <div class="checkbox-grid">
+          <label><input type="checkbox" disabled checked />Classic Heinz Mayonnaise</label>
+          <label><input type="checkbox" disabled checked />Traditional Ketchup</label>
+          <label><input type="checkbox" disabled checked />American Yellow Mustard</label>
+          <label><input type="checkbox" disabled checked />Spicy BBQ Sauce</label>
+          <label><input type="checkbox" disabled checked />Sweet Chili</label>
+          <label><input type="checkbox" disabled checked />Garlic Mayo</label>
+          <label><input type="checkbox" disabled checked />Ranch</label>
+          <label><input type="checkbox" disabled checked />Lettuce / Tomato / Onion</label>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const menu = [
+      {
+        title: '🍔 COMBOS',
+        items: [
+          { name: 'Three Guys Mystery Box', price: 18.99 },
+          { name: 'World Cup Box', price: 32.99 },
+          { name: 'Gamer Supreme Pack', price: 22.49 }
+        ]
+      },
+      {
+        title: '🥗 MEAT-FREE & VEGGIE SANDWICHES',
+        items: [
+          { name: 'Veggie Sandwich', price: 5.99 },
+          { name: 'Cheese Veggie Sandwich', price: 6.99 },
+          { name: 'Grilled Cheese Sandwich', price: 6.19 }
+        ]
+      },
+      {
+        title: '🍔 LEGENDARY JUICY BURGERS',
+        items: [
+          { name: 'Hamburger', price: 10.09 },
+          { name: 'Little Hamburger', price: 8.39 },
+          { name: 'Cheeseburger', price: 11.19 },
+          { name: 'Little Cheeseburger', price: 9.39 },
+          { name: 'Bacon Burger', price: 11.59 },
+          { name: 'Little Bacon Burger', price: 9.79 },
+          { name: 'Bacon Cheeseburger', price: 12.49 },
+          { name: 'Little Bacon Cheeseburger', price: 10.49 },
+          { name: 'Monster Triple Boss Burger', price: 15.99 }
+        ]
+      },
+      {
+        title: '🌭 AMERICAN HOT DOGS',
+        items: [
+          { name: 'Kosher Style Hot Dog', price: 7.19 },
+          { name: 'Cheese Dog', price: 8.29 },
+          { name: 'Bacon Dog', price: 8.69 },
+          { name: 'Bacon Cheese Dog', price: 9.59 }
+        ]
+      },
+      {
+        title: '🍟 LEGENDARY FRESH FRIES',
+        items: [
+          { name: 'Three Guys Style Fries (S)', price: 5.39 },
+          { name: 'Three Guys Style Fries (M)', price: 6.59 },
+          { name: 'Three Guys Style Fries (L)', price: 8.59 },
+          { name: 'Cajun Fries (S)', price: 5.39 },
+          { name: 'Cajun Fries (M)', price: 6.59 },
+          { name: 'Cajun Fries (L)', price: 8.59 },
+          { name: 'Crispy Onion Rings', price: 4.99 }
+        ]
+      },
+      {
+        title: '🥤 THICK, CREAMY MILKSHAKES',
+        items: [
+          { name: 'Three Guys Premium Milkshake', price: 6.49 }
+        ]
+      },
+      {
+        title: '🥤 COLD DRINKS (FREE REFILL)',
+        items: [
+          { name: 'Coca-Cola Freestyle', price: 3.69 },
+          { name: 'Classic Drinks (Coke)', price: 3.19 },
+          { name: 'Fanta', price: 3.19 },
+          { name: 'Sprite', price: 3.19 },
+          { name: 'FruTea', price: 3.19 },
+          { name: 'Homemade Lemonade', price: 3.49 },
+          { name: 'Water', price: 2.59 }
+        ]
+      }
+    ];
+
+    const categoriesEl = document.getElementById('categories');
+    const orderListEl = document.getElementById('orderList');
+    const subtotalEl = document.getElementById('subtotal');
+    const totalItemsEl = document.getElementById('totalItems');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const clearBtn = document.getElementById('clearBtn');
+
+    const order = new Map();
+
+    function formatPrice(value) {
+      return '$' + value.toFixed(2);
+    }
+
+    function renderCategories() {
+      categoriesEl.innerHTML = '';
+      menu.forEach(section => {
+        const sectionEl = document.createElement('div');
+        sectionEl.className = 'section';
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'category-title';
+        titleEl.innerHTML = `<span>${section.title}</span><strong>+</strong>`;
+        titleEl.addEventListener('click', () => {
+          sectionEl.classList.toggle('expanded');
+          listEl.style.display = sectionEl.classList.contains('expanded') ? 'grid' : 'none';
+        });
+
+        const listEl = document.createElement('div');
+        listEl.className = 'product-list';
+        listEl.style.display = 'grid';
+
+        section.items.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'product-card';
+          card.innerHTML = `
+            <div class="details">
+              <div class="name">${item.name}</div>
+              <div class="price">${formatPrice(item.price)}</div>
+            </div>
+            <button type="button">Add</button>
+          `;
+
+          const button = card.querySelector('button');
+          button.addEventListener('click', () => addItem(item));
+          listEl.append(card);
+        });
+
+        sectionEl.append(titleEl, listEl);
+        categoriesEl.append(sectionEl);
+      });
+    }
+
+    function addItem(item) {
+      const key = item.name;
+      const entry = order.get(key) || { ...item, quantity: 0 };
+      entry.quantity += 1;
+      order.set(key, entry);
+      renderOrder();
+    }
+
+    function changeQuantity(name, delta) {
+      const entry = order.get(name);
+      if (!entry) return;
+      entry.quantity += delta;
+      if (entry.quantity <= 0) {
+        order.delete(name);
+      } else {
+        order.set(name, entry);
+      }
+      renderOrder();
+    }
+
+    function renderOrder() {
+      orderListEl.innerHTML = '';
+      let totalItems = 0;
+      let subtotal = 0;
+
+      order.forEach(item => {
+        totalItems += item.quantity;
+        subtotal += item.price * item.quantity;
+
+        const itemEl = document.createElement('div');
+        itemEl.className = 'order-item';
+        itemEl.innerHTML = `
+          <div class="item-meta">
+            <div class="item-name">${item.name}</div>
+            <div class="item-price">${formatPrice(item.price * item.quantity)}</div>
+          </div>
+          <div class="qty-controls">
+            <button type="button" data-action="decrease">-</button>
+            <span>${item.quantity}</span>
+            <button type="button" data-action="increase">+</button>
+          </div>
+        `;
+
+        const decreaseBtn = itemEl.querySelector('[data-action="decrease"]');
+        const increaseBtn = itemEl.querySelector('[data-action="increase"]');
+        decreaseBtn.addEventListener('click', () => changeQuantity(item.name, -1));
+        increaseBtn.addEventListener('click', () => changeQuantity(item.name, 1));
+        orderListEl.append(itemEl);
+      });
+
+      totalItemsEl.textContent = totalItems;
+      subtotalEl.textContent = formatPrice(subtotal);
+    }
+
+    checkoutBtn.addEventListener('click', () => {
+      if (order.size === 0) {
+        alert('Add at least one item before checkout.');
+        return;
+      }
+      const lines = [];
+      order.forEach(item => {
+        lines.push(`${item.quantity} x ${item.name} - ${formatPrice(item.price * item.quantity)}`);
+      });
+      lines.push(`\nTotal: ${subtotalEl.textContent}`);
+      alert('Order ready for checkout:\n\n' + lines.join('\n'));
+    });
+
+    clearBtn.addEventListener('click', () => {
+      order.clear();
+      renderOrder();
+    });
+
+    renderCategories();
+    renderOrder();
+  </script>
+</body>
+</html>
