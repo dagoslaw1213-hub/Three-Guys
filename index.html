@@ -28,234 +28,451 @@
     <aside class="panel order-summary">
       <div>
         <h2>Order Summary</h2>
-        <p class="note">Built for speed. Tap items to increment quantity.</p>
-      </div>
-      <div id="orderList" class="order-list"></div>
-      <div class="line-item">
-        <span>Total items</span>
-        <span id="totalItems">0</span>
-      </div>
-      <div class="subtotal">
-        <span>Subtotal</span>
-        <span id="subtotal">$0.00</span>
-      </div>
-      <button class="checkout order-button" id="checkoutBtn">Checkout</button>
-      <button class="clear order-button clear" id="clearBtn">Clear Order</button>
-      <div class="help-card">
-        <p><strong>Free sauces and toppings available on request.</strong></p>
-        <div class="checkbox-grid">
-          <label><input type="checkbox" disabled checked />Classic Heinz Mayonnaise</label>
-          <label><input type="checkbox" disabled checked />Traditional Ketchup</label>
-          <label><input type="checkbox" disabled checked />American Yellow Mustard</label>
-          <label><input type="checkbox" disabled checked />Spicy BBQ Sauce</label>
-          <label><input type="checkbox" disabled checked />Sweet Chili</label>
-          <label><input type="checkbox" disabled checked />Garlic Mayo</label>
-          <label><input type="checkbox" disabled checked />Ranch</label>
-          <label><input type="checkbox" disabled checked />Lettuce / Tomato / Onion</label>
+          <p class="note">Built for speed. Tap items to increment quantity.</p>
+        </div>
+        <div id="orderList" class="order-list"></div>
+        <div class="line-item">
+          <span>Total items</span>
+          <span id="totalItems">0</span>
+        </div>
+        <div class="subtotal">
+          <span>Subtotal</span>
+          <span id="subtotal">$0.00</span>
+        </div>
+        <div class="line-item promo-output hidden" id="discountRow">
+          <span>Discount</span>
+          <span id="discountAmount">-$0.00</span>
+        </div>
+        <div class="line-item promo-output hidden" id="totalRow">
+          <span>Total</span>
+          <span id="totalAmount">$0.00</span>
+        </div>
+        <div class="promo-card">
+          <label for="promoCodeInput">Promo code</label>
+          <div class="promo-row">
+            <input id="promoCodeInput" type="text" placeholder="Enter promo code" />
+            <button id="applyPromoBtn" class="order-button">Apply</button>
+          </div>
+          <div id="promoMessage" class="promo-message">Try code <strong>THREEGUYS10</strong> for 10% off.</div>
+        </div>
+        <button class="checkout order-button" id="checkoutBtn">Checkout</button>
+        <button class="clear order-button clear" id="clearBtn">Clear Order</button>
+        <button class="reset order-button" id="resetBtn">Reset Order Numbers</button>
+        <div class="help-card">
+          <p><strong>Free sauces and toppings available on request.</strong></p>
+          <div class="checkbox-grid">
+            <label><input type="checkbox" disabled checked />Classic Heinz Mayonnaise</label>
+            <label><input type="checkbox" disabled checked />Traditional Ketchup</label>
+            <label><input type="checkbox" disabled checked />American Yellow Mustard</label>
+            <label><input type="checkbox" disabled checked />Spicy BBQ Sauce</label>
+            <label><input type="checkbox" disabled checked />Sweet Chili</label>
+            <label><input type="checkbox" disabled checked />Garlic Mayo</label>
+            <label><input type="checkbox" disabled checked />Ranch</label>
+            <label><input type="checkbox" disabled checked />Lettuce / Tomato / Onion</label>
+          </div>
+        </div>
+        <div id="receiptSection" class="receipt-section hidden">
+          <div class="receipt-section-header">
+            <div class="receipt-section-title">Completed orders</div>
+            <div class="receipt-section-note">Multiple receipts appear side by side.</div>
+          </div>
+          <div id="receiptList" class="receipt-list"></div>
         </div>
       </div>
     </aside>
   </div>
 
   <script>
-    const menu = [
-      {
-        title: '🍔 COMBOS',
-        items: [
-          { name: 'Three Guys Mystery Box', price: 18.99 },
-          { name: 'World Cup Box', price: 32.99 },
-          { name: 'Gamer Supreme Pack', price: 22.49 }
-        ]
-      },
-      {
-        title: '🥗 MEAT-FREE & VEGGIE SANDWICHES',
-        items: [
-          { name: 'Veggie Sandwich', price: 5.99 },
-          { name: 'Cheese Veggie Sandwich', price: 6.99 },
-          { name: 'Grilled Cheese Sandwich', price: 6.19 }
-        ]
-      },
-      {
-        title: '🍔 LEGENDARY JUICY BURGERS',
-        items: [
-          { name: 'Hamburger', price: 10.09 },
-          { name: 'Little Hamburger', price: 8.39 },
-          { name: 'Cheeseburger', price: 11.19 },
-          { name: 'Little Cheeseburger', price: 9.39 },
-          { name: 'Bacon Burger', price: 11.59 },
-          { name: 'Little Bacon Burger', price: 9.79 },
-          { name: 'Bacon Cheeseburger', price: 12.49 },
-          { name: 'Little Bacon Cheeseburger', price: 10.49 },
-          { name: 'Monster Triple Boss Burger', price: 15.99 }
-        ]
-      },
-      {
-        title: '🌭 AMERICAN HOT DOGS',
-        items: [
-          { name: 'Kosher Style Hot Dog', price: 7.19 },
-          { name: 'Cheese Dog', price: 8.29 },
-          { name: 'Bacon Dog', price: 8.69 },
-          { name: 'Bacon Cheese Dog', price: 9.59 }
-        ]
-      },
-      {
-        title: '🍟 LEGENDARY FRESH FRIES',
-        items: [
-          { name: 'Three Guys Style Fries (S)', price: 5.39 },
-          { name: 'Three Guys Style Fries (M)', price: 6.59 },
-          { name: 'Three Guys Style Fries (L)', price: 8.59 },
-          { name: 'Cajun Fries (S)', price: 5.39 },
-          { name: 'Cajun Fries (M)', price: 6.59 },
-          { name: 'Cajun Fries (L)', price: 8.59 },
-          { name: 'Crispy Onion Rings', price: 4.99 }
-        ]
-      },
-      {
-        title: '🥤 THICK, CREAMY MILKSHAKES',
-        items: [
-          { name: 'Three Guys Premium Milkshake', price: 6.49 }
-        ]
-      },
-      {
-        title: '🥤 COLD DRINKS (FREE REFILL)',
-        items: [
-          { name: 'Coca-Cola Freestyle', price: 3.69 },
-          { name: 'Classic Drinks (Coke)', price: 3.19 },
-          { name: 'Fanta', price: 3.19 },
-          { name: 'Sprite', price: 3.19 },
-          { name: 'FruTea', price: 3.19 },
-          { name: 'Homemade Lemonade', price: 3.49 },
-          { name: 'Water', price: 2.59 }
-        ]
+    window.addEventListener('error', event => {
+      alert('Script error: ' + event.message + '\nSee the console for details.');
+      console.error('Script error', event.error || event.message);
+    });
+
+    window.addEventListener('unhandledrejection', event => {
+      alert('Unhandled promise rejection: ' + event.reason);
+      console.error('Unhandled rejection', event.reason);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const menu = [
+        {
+          title: '🍔 COMBOS',
+          items: [
+            { name: 'Three Guys Mystery Box', price: 18.99 },
+            { name: 'World Cup Box', price: 32.99 },
+            { name: 'Gamer Supreme Pack', price: 22.49 }
+          ]
+        },
+        {
+          title: '🥗 MEAT-FREE & VEGGIE SANDWICHES',
+          items: [
+            { name: 'Veggie Sandwich', price: 5.99 },
+            { name: 'Cheese Veggie Sandwich', price: 6.99 },
+            { name: 'Grilled Cheese Sandwich', price: 6.19 }
+          ]
+        },
+        {
+          title: '🍔 LEGENDARY JUICY BURGERS',
+          items: [
+            { name: 'Hamburger', price: 10.09 },
+            { name: 'Little Hamburger', price: 8.39 },
+            { name: 'Cheeseburger', price: 11.19 },
+            { name: 'Little Cheeseburger', price: 9.39 },
+            { name: 'Bacon Burger', price: 11.59 },
+            { name: 'Little Bacon Burger', price: 9.79 },
+            { name: 'Bacon Cheeseburger', price: 12.49 },
+            { name: 'Little Bacon Cheeseburger', price: 10.49 },
+            { name: 'Monster Triple Boss Burger', price: 15.99 }
+          ]
+        },
+        {
+          title: '🌭 AMERICAN HOT DOGS',
+          items: [
+            { name: 'Kosher Style Hot Dog', price: 7.19 },
+            { name: 'Cheese Dog', price: 8.29 },
+            { name: 'Bacon Dog', price: 8.69 },
+            { name: 'Bacon Cheese Dog', price: 9.59 }
+          ]
+        },
+        {
+          title: '🍟 LEGENDARY FRESH FRIES',
+          items: [
+            { name: 'Three Guys Style Fries (S)', price: 5.39 },
+            { name: 'Three Guys Style Fries (M)', price: 6.59 },
+            { name: 'Three Guys Style Fries (L)', price: 8.59 },
+            { name: 'Cajun Fries (S)', price: 5.39 },
+            { name: 'Cajun Fries (M)', price: 6.59 },
+            { name: 'Cajun Fries (L)', price: 8.59 },
+            { name: 'Crispy Onion Rings', price: 4.99 }
+          ]
+        },
+        {
+          title: '🥤 THICK, CREAMY MILKSHAKES',
+          items: [
+            { name: 'Three Guys Premium Milkshake', price: 6.49 }
+          ]
+        },
+        {
+          title: '🥤 COLD DRINKS (FREE REFILL)',
+          items: [
+            { name: 'Coca-Cola Freestyle', price: 3.69 },
+            { name: 'Classic Drinks (Coke)', price: 3.19 },
+            { name: 'Fanta', price: 3.19 },
+            { name: 'Sprite', price: 3.19 },
+            { name: 'FruTea', price: 3.19 },
+            { name: 'Homemade Lemonade', price: 3.49 },
+            { name: 'Water', price: 2.59 }
+          ]
+        }
+      ];
+
+      const categoriesEl = document.getElementById('categories');
+      const orderListEl = document.getElementById('orderList');
+      const subtotalEl = document.getElementById('subtotal');
+      const totalItemsEl = document.getElementById('totalItems');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      const clearBtn = document.getElementById('clearBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+      const receiptSection = document.getElementById('receiptSection');
+      const receiptListEl = document.getElementById('receiptList');
+
+      const RECEIPTS_KEY = 'threeGuysReceipts';
+      const COUNTER_KEY = 'threeGuysOrderCounter';
+
+      const order = new Map();
+      let receipts = [];
+      let orderCounter = parseInt(localStorage.getItem(COUNTER_KEY) || '0', 10);
+
+      function formatPrice(value) {
+        return '$' + value.toFixed(2);
       }
-    ];
 
-    const categoriesEl = document.getElementById('categories');
-    const orderListEl = document.getElementById('orderList');
-    const subtotalEl = document.getElementById('subtotal');
-    const totalItemsEl = document.getElementById('totalItems');
-    const checkoutBtn = document.getElementById('checkoutBtn');
-    const clearBtn = document.getElementById('clearBtn');
+      function saveReceipts() {
+        localStorage.setItem(RECEIPTS_KEY, JSON.stringify(receipts));
+      }
 
-    const order = new Map();
+      function loadReceipts() {
+        const stored = localStorage.getItem(RECEIPTS_KEY);
+        receipts = stored ? JSON.parse(stored) : [];
+        renderReceipts();
+      }
 
-    function formatPrice(value) {
-      return '$' + value.toFixed(2);
-    }
+      function renderReceipts() {
+        receiptListEl.innerHTML = '';
+        if (receipts.length === 0) {
+          receiptSection.classList.add('hidden');
+          return;
+        }
 
-    function renderCategories() {
-      categoriesEl.innerHTML = '';
-      menu.forEach(section => {
-        const sectionEl = document.createElement('div');
-        sectionEl.className = 'section';
-
-        const titleEl = document.createElement('div');
-        titleEl.className = 'category-title';
-        titleEl.innerHTML = `<span>${section.title}</span><strong>+</strong>`;
-        titleEl.addEventListener('click', () => {
-          sectionEl.classList.toggle('expanded');
-          listEl.style.display = sectionEl.classList.contains('expanded') ? 'grid' : 'none';
+        receipts.forEach(receipt => {
+          receiptListEl.append(createReceiptItem(receipt));
         });
+        receiptSection.classList.remove('hidden');
+      }
 
-        const listEl = document.createElement('div');
-        listEl.className = 'product-list';
-        listEl.style.display = 'grid';
-
-        section.items.forEach(item => {
-          const card = document.createElement('div');
-          card.className = 'product-card';
-          card.innerHTML = `
-            <div class="details">
-              <div class="name">${item.name}</div>
-              <div class="price">${formatPrice(item.price)}</div>
+      function createReceiptItem(receipt) {
+        const receiptItem = document.createElement('div');
+        receiptItem.className = 'receipt-item';
+        receiptItem.innerHTML = `
+          <div class="receipt-item-header">
+            <div>
+              <div class="receipt-store">Three Guys Burger Joint</div>
+              <div class="receipt-label">Order confirmed</div>
             </div>
-            <button type="button">Add</button>
-          `;
-
-          const button = card.querySelector('button');
-          button.addEventListener('click', () => addItem(item));
-          listEl.append(card);
-        });
-
-        sectionEl.append(titleEl, listEl);
-        categoriesEl.append(sectionEl);
-      });
-    }
-
-    function addItem(item) {
-      const key = item.name;
-      const entry = order.get(key) || { ...item, quantity: 0 };
-      entry.quantity += 1;
-      order.set(key, entry);
-      renderOrder();
-    }
-
-    function changeQuantity(name, delta) {
-      const entry = order.get(name);
-      if (!entry) return;
-      entry.quantity += delta;
-      if (entry.quantity <= 0) {
-        order.delete(name);
-      } else {
-        order.set(name, entry);
-      }
-      renderOrder();
-    }
-
-    function renderOrder() {
-      orderListEl.innerHTML = '';
-      let totalItems = 0;
-      let subtotal = 0;
-
-      order.forEach(item => {
-        totalItems += item.quantity;
-        subtotal += item.price * item.quantity;
-
-        const itemEl = document.createElement('div');
-        itemEl.className = 'order-item';
-        itemEl.innerHTML = `
-          <div class="item-meta">
-            <div class="item-name">${item.name}</div>
-            <div class="item-price">${formatPrice(item.price * item.quantity)}</div>
+            <button type="button" class="receipt-remove">×</button>
           </div>
-          <div class="qty-controls">
-            <button type="button" data-action="decrease">-</button>
-            <span>${item.quantity}</span>
-            <button type="button" data-action="increase">+</button>
+          <div class="receipt-meta">
+            <span class="receipt-id">#${receipt.id}</span>
+            <span class="receipt-date">Thank you for your order</span>
+          </div>
+          <div class="receipt-body">
+            ${receipt.lines.map(line => `<div class="receipt-line">${line}</div>`).join('')}
+          </div>
+          <div class="receipt-summary">
+            <span>Total</span>
+            <strong>${receipt.total}</strong>
           </div>
         `;
 
-        const decreaseBtn = itemEl.querySelector('[data-action="decrease"]');
-        const increaseBtn = itemEl.querySelector('[data-action="increase"]');
-        decreaseBtn.addEventListener('click', () => changeQuantity(item.name, -1));
-        increaseBtn.addEventListener('click', () => changeQuantity(item.name, 1));
-        orderListEl.append(itemEl);
-      });
+        const removeButton = receiptItem.querySelector('.receipt-remove');
+        removeButton.addEventListener('click', () => {
+          receipts = receipts.filter(r => r.id !== receipt.id);
+          saveReceipts();
+          receiptItem.remove();
+          if (receipts.length === 0) {
+            receiptSection.classList.add('hidden');
+          }
+        });
 
-      totalItemsEl.textContent = totalItems;
-      subtotalEl.textContent = formatPrice(subtotal);
-    }
-
-    checkoutBtn.addEventListener('click', () => {
-      if (order.size === 0) {
-        alert('Add at least one item before checkout.');
-        return;
+        return receiptItem;
       }
-      const lines = [];
-      order.forEach(item => {
-        lines.push(`${item.quantity} x ${item.name} - ${formatPrice(item.price * item.quantity)}`);
-      });
-      lines.push(`\nTotal: ${subtotalEl.textContent}`);
-      alert('Order ready for checkout:\n\n' + lines.join('\n'));
-    });
 
-    clearBtn.addEventListener('click', () => {
-      order.clear();
+      const promoCodes = {
+        THREEGUYS10: 0.10,
+        BURGER5: 0.05
+      };
+      let activePromo = null;
+
+      function nextOrderId() {
+        orderCounter += 1;
+        localStorage.setItem(COUNTER_KEY, orderCounter);
+        return orderCounter.toString().padStart(4, '0');
+      }
+
+      function renderCategories() {
+        categoriesEl.innerHTML = '';
+        menu.forEach(section => {
+          const sectionEl = document.createElement('div');
+          sectionEl.className = 'section';
+
+          const listEl = document.createElement('div');
+          listEl.className = 'product-list';
+          listEl.style.display = 'grid';
+
+          const titleEl = document.createElement('div');
+          titleEl.className = 'category-title';
+          titleEl.innerHTML = `<span>${section.title}</span><strong>+</strong>`;
+          titleEl.addEventListener('click', () => {
+            sectionEl.classList.toggle('expanded');
+            listEl.style.display = sectionEl.classList.contains('expanded') ? 'grid' : 'none';
+          });
+
+          section.items.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+              <div class="details">
+                <div class="name">${item.name}</div>
+                <div class="price">${formatPrice(item.price)}</div>
+              </div>
+              <button type="button">Add</button>
+            `;
+
+            const button = card.querySelector('button');
+            button.addEventListener('click', () => addItem(item));
+            listEl.append(card);
+          });
+
+          sectionEl.append(titleEl, listEl);
+          categoriesEl.append(sectionEl);
+        });
+      }
+
+      function addItem(item) {
+        const key = item.name;
+        const entry = order.get(key) || { ...item, quantity: 0 };
+        entry.quantity += 1;
+        order.set(key, entry);
+        renderOrder();
+      }
+
+      function changeQuantity(name, delta) {
+        const entry = order.get(name);
+        if (!entry) return;
+        entry.quantity += delta;
+        if (entry.quantity <= 0) {
+          order.delete(name);
+        } else {
+          order.set(name, entry);
+        }
+        renderOrder();
+      }
+
+      function renderOrder() {
+        orderListEl.innerHTML = '';
+        let totalItems = 0;
+        let subtotal = 0;
+
+        order.forEach(item => {
+          totalItems += item.quantity;
+          subtotal += item.price * item.quantity;
+
+          const itemEl = document.createElement('div');
+          itemEl.className = 'order-item';
+          itemEl.innerHTML = `
+            <div class="item-meta">
+              <div class="item-name">${item.name}</div>
+              <div class="item-price">${formatPrice(item.price * item.quantity)}</div>
+            </div>
+            <div class="qty-controls">
+              <button type="button" data-action="decrease">-</button>
+              <span>${item.quantity}</span>
+              <button type="button" data-action="increase">+</button>
+            </div>
+          `;
+
+          const decreaseBtn = itemEl.querySelector('[data-action="decrease"]');
+          const increaseBtn = itemEl.querySelector('[data-action="increase"]');
+          decreaseBtn.addEventListener('click', () => changeQuantity(item.name, -1));
+          increaseBtn.addEventListener('click', () => changeQuantity(item.name, 1));
+          orderListEl.append(itemEl);
+        });
+
+        let discount = 0;
+        if (activePromo && promoCodes[activePromo]) {
+          discount = subtotal * promoCodes[activePromo];
+        }
+        const total = subtotal - discount;
+
+        totalItemsEl.textContent = totalItems;
+        subtotalEl.textContent = formatPrice(subtotal);
+        totalAmount.textContent = formatPrice(total);
+
+        if (discount > 0) {
+          discountAmount.textContent = `-${formatPrice(discount)}`;
+          discountRow.classList.remove('hidden');
+        } else {
+          discountRow.classList.add('hidden');
+        }
+
+        if (totalItems > 0) {
+          totalRow.classList.remove('hidden');
+        } else {
+          totalRow.classList.add('hidden');
+        }
+      }
+
+      function applyPromoCode() {
+        const code = promoCodeInput.value.trim().toUpperCase();
+        if (!code) {
+          promoMessage.textContent = 'Enter a promo code to apply.';
+          return;
+        }
+        if (!promoCodes[code]) {
+          promoMessage.textContent = 'Invalid code. Try THREEGUYS10 or BURGER5.';
+          activePromo = null;
+          renderOrder();
+          return;
+        }
+        activePromo = code;
+        promoMessage.textContent = `Promo code ${code} applied.`;
+        renderOrder();
+      }
+
+      function showReceipt() {
+        let subtotal = 0;
+        const lines = [];
+
+        order.forEach(item => {
+          subtotal += item.price * item.quantity;
+          lines.push(`${item.quantity} x ${item.name} — ${formatPrice(item.price * item.quantity)}`);
+        });
+
+        const discount = activePromo && promoCodes[activePromo] ? subtotal * promoCodes[activePromo] : 0;
+        if (discount > 0) {
+          lines.push(`Promo ${activePromo}: -${formatPrice(discount)}`);
+        }
+
+        const total = subtotal - discount;
+        const receiptId = nextOrderId();
+        const receipt = {
+          id: receiptId,
+          lines,
+          total: formatPrice(total),
+          createdAt: new Date().toISOString()
+        };
+
+        receipts.push(receipt);
+        saveReceipts();
+        receiptListEl.append(createReceiptItem(receipt));
+        receiptSection.classList.remove('hidden');
+      }
+
+      checkoutBtn.addEventListener('click', () => {
+        if (order.size === 0) {
+          alert('Add at least one item before checkout.');
+          return;
+        }
+        showReceipt();
+        order.clear();
+        renderOrder();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        if (order.size === 0) {
+          return;
+        }
+        order.clear();
+        activePromo = null;
+        promoCodeInput.value = '';
+        promoMessage.textContent = 'Try code THREEGUYS10 for 10% off.';
+        renderOrder();
+      });
+
+      applyPromoBtn.addEventListener('click', applyPromoCode);
+
+      promoCodeInput.addEventListener('keydown', event => {
+        if (event.key === 'Enter') {
+          applyPromoCode();
+        }
+      });
+
+      resetBtn.addEventListener('click', () => {
+        const confirmed = confirm('Reset order numbers and clear completed orders for everyone?');
+        if (!confirmed) return;
+
+        orderCounter = 0;
+        localStorage.setItem(COUNTER_KEY, '0');
+        receipts = [];
+        saveReceipts();
+        renderReceipts();
+      });
+
+
+      window.addEventListener('storage', event => {
+        if (event.key === RECEIPTS_KEY) {
+          loadReceipts();
+        }
+        if (event.key === COUNTER_KEY) {
+          orderCounter = parseInt(event.newValue || '0', 10);
+        }
+      });
+
+      loadReceipts();
+      renderCategories();
       renderOrder();
     });
-
-    renderCategories();
-    renderOrder();
   </script>
 </body>
 </html>

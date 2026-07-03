@@ -61,8 +61,82 @@ body {
   box-shadow: 0 20px 70px rgba(0, 0, 0, 0.22);
 }
 
-.section {
-  margin-bottom: 24px;
+.tab-nav {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.tab-button {
+  flex: 1;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  padding: 14px 16px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.tab-button.active {
+  background: #111;
+  border-color: rgba(255,111,24,0.9);
+  color: #fff;
+}
+
+.tab-panel {
+  display: grid;
+  gap: 18px;
+}
+
+
+@media (min-width: 980px) {
+  .kitchen-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  #app {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kitchen-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.kitchen-card h3 {
+  margin: 0;
+}
+
+.kitchen-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.kitchen-status {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+@media (min-width: 980px) {
+  .kitchen-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  #app {
+    grid-template-columns: 1fr;
+  }
 }
 
 .section h2 {
@@ -226,6 +300,44 @@ body {
   color: var(--text);
 }
 
+.promo-card {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.promo-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.promo-row input {
+  width: 100%;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+}
+
+.promo-row input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+.promo-message {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.order-summary .line-item.promo-output {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
 .help-card {
   padding: 18px;
   background: rgba(255,255,255,0.04);
@@ -250,6 +362,68 @@ body {
   gap: 10px;
 }
 
+.receipt-section {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 16px;
+}
+
+.receipt-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.receipt-section-title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.receipt-section-note {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.receipt-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.receipt-item {
+  width: 100%;
+  background: #fcfcfc;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.02), 0 12px 24px rgba(0, 0, 0, 0.05);
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.receipt-item-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.receipt-remove {
+  border: none;
+  background: rgba(0,0,0,0.08);
+  color: #111;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
 .checkbox-grid label {
   display: flex;
   align-items: center;
@@ -263,6 +437,102 @@ body {
 
 .checkbox-grid input {
   accent-color: var(--accent);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.receipt-card {
+  width: min(280px, 100%);
+  background: #fcfcfc;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.02), 0 20px 50px rgba(0, 0, 0, 0.08);
+  padding: 18px 16px;
+  display: grid;
+  gap: 14px;
+  overflow: hidden;
+  margin-top: 20px;
+  align-self: start;
+}
+
+.receipt-card.hidden {
+  display: none;
+}
+
+.receipt-card-header {
+  display: grid;
+  gap: 8px;
+  text-align: center;
+}
+
+.receipt-store {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #222;
+}
+
+.receipt-label {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: #777;
+}
+
+.receipt-meta {
+  display: grid;
+  gap: 6px;
+  color: #555;
+  font-size: 0.88rem;
+}
+
+.receipt-id {
+  font-weight: 700;
+  color: #111;
+}
+
+.receipt-body {
+  display: grid;
+  gap: 8px;
+  padding: 10px 0;
+  max-height: 220px;
+  overflow-y: auto;
+  border-top: 1px dashed rgba(0, 0, 0, 0.12);
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.12);
+}
+
+.receipt-line {
+  font-size: 0.88rem;
+  color: #222;
+  line-height: 1.5;
+}
+
+.receipt-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+}
+
+.receipt-summary span {
+  color: #555;
+}
+
+.receipt-summary strong {
+  font-size: 1.15rem;
+  color: #111;
+}
+
+.receipt-card button.order-button {
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: #111;
+  color: #fff;
+  width: 100%;
 }
 
 @media (max-width: 1100px) {
